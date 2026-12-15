@@ -1,0 +1,6 @@
+[
+  { "name": "01-cover-atelier-loupe.jpg", "query": "?shot=cover" },
+  { "name": "02-gallery-raking-light-hint.jpg", "query": "?shot=raking" },
+  { "name": "03-vault-master-forgery-miss.jpg", "query": "?shot=vault" },
+  { "name": "04-authenticated-conservator-ledger.jpg", "query": "?shot=certificate" }
+]

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Restorer's Glass — Museum Chiaroscuro Spot the Difference</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="gallery-shell">
+    <header id="topbar" class="museum-header" aria-label="Conservator Telemetry">
+      <div class="header-left">
+        <div class="brand-crest" aria-hidden="true">❖</div>
+        <div class="brand-titles">
+          <h1 class="game-title">THE RESTORER'S GLASS</h1>
+          <button id="btn-cases" class="case-selector-btn" type="button" title="Select Wing & Case [C]">
+            <span id="wing-label" class="wing-tag">Wing I</span>
+            <span class="sep">·</span>
+            <span id="case-title-label" class="case-name">1/12 Horologist's Atelier</span>
+            <span class="hotkey-pill">C</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div id="mode-tabs" class="mode-strip" role="tablist" aria-label="Play Mode">
+          <button class="mode-btn is-active" data-mode="campaign" type="button">Campaign</button>
+          <button class="mode-btn" data-mode="daily" type="button">Daily</button>
+          <button class="mode-btn" data-mode="blitz" type="button">Blitz 90s</button>
+          <button class="mode-btn" data-mode="zen" type="button">Zen</button>
+        </div>
+
+        <div class="telemetry-cluster">
+          <div id="remain-pill" class="remain-badge" aria-live="polite">
+            <span id="found-count">0/10</span>
+            <span class="dot">·</span>
+            <span id="remain-count" class="remain-highlight">10 LEFT</span>
+          </div>
+
+          <div class="fuse-block">
+            <div class="fuse-meta">
+              <span id="timer-readout" class="timer-val">03:00</span>
+              <span id="streak-pill" class="streak-tag">×1</span>
+              <span id="score-readout" class="score-val">0 PTS</span>
+            </div>
+            <div class="fuse-track" aria-hidden="true"><div id="fuse-fill" class="fuse-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-tools" aria-label="Conservator Tools">
+        <button id="btn-loupe" class="tool-btn is-active" type="button" title="Toggle 2.5x Brass Loupe [M]">
+          <span class="tool-icon">◎</span><span>Loupe</span><kbd>M</kbd>
+        </button>
+        <button id="btn-raking" class="tool-btn" type="button" title="Raking-Light Beam [V]">
+          <span class="tool-icon">◫</span><span>Raking</span><span id="raking-count" class="charge-badge">2</span><kbd>V</kbd>
+        </button>
+        <button id="btn-hint" class="tool-btn" type="button" title="Lantern Clue Hint [H]">
+          <span class="tool-icon">☀</span><span>Hint</span><span id="hint-count" class="charge-badge">3</span><kbd>H</kbd>
+        </button>
+        <button id="btn-pause" class="tool-btn icon-only" type="button" title="Pause / Resume [P]">
+          <span id="pause-icon">❚❚</span><kbd>P</kbd>
+        </button>
+        <button id="btn-audio" class="tool-btn icon-only is-active" type="button" title="Sound Effects [S]">
+          <span id="audio-icon">♪</span><kbd>S</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <div class="plaque-row">
+      <div class="plate-plaque left-plaque">
+        <span class="plaque-gem">◆</span>
+        <span>ORIGINAL MASTERWORK</span>
+        <span id="plate-artist-orig" class="plaque-sub">Oil &amp; Gouache Plate</span>
+      </div>
+      <div id="vs-medallion" class="vs-medallion" aria-hidden="true">VS</div>
+      <div class="plate-plaque right-plaque">
+        <span id="plate-artist-forg" class="plaque-sub">Click Alterations on Either Plate</span>
+        <span>SUSPECTED FORGERY</span>
+        <span class="plaque-gem">◆</span>
+      </div>
+    </div>
+
+    <main id="gallery-stage" class="twin-stage">
+      <section class="museum-frame frame-left" aria-label="Original Masterwork Plate">
+        <span class="corner-ornament tl" aria-hidden="true"></span>
+        <span class="corner-ornament tr" aria-hidden="true"></span>
+        <span class="corner-ornament bl" aria-hidden="true"></span>
+        <span class="corner-ornament br" aria-hidden="true"></span>
+        <div class="velvet-mat"><canvas id="canvas-orig" width="840" height="700" tabindex="0"></canvas></div>
+      </section>
+
+      <div class="center-divider" aria-hidden="true"><div class="divider-rod"></div></div>
+
+      <section class="museum-frame frame-right" aria-label="Suspected Forgery Plate">
+        <span class="corner-ornament tl" aria-hidden="true"></span>
+        <span class="corner-ornament tr" aria-hidden="true"></span>
+        <span class="corner-ornament bl" aria-hidden="true"></span>
+        <span class="corner-ornament br" aria-hidden="true"></span>
+        <div class="velvet-mat">
+          <canvas id="canvas-forg" width="840" height="700" tabindex="0"></canvas>
+          <aside id="certificate-panel" class="certificate-dock hidden" aria-label="Conservator Ledger Certificate">
+            <div class="cert-header">
+              <div class="cert-stars" id="cert-stars">★ ★ ★</div>
+              <div id="cert-badge" class="cert-rank-badge">AUTHENTICATED · 3-STAR CONSERVATOR</div>
+              <h2 id="cert-title" class="cert-case-name">Horologist's Sunlit Atelier</h2>
+            </div>
+            <div class="cert-metrics">
+              <div class="metric-box"><span class="m-label">SCORE</span><span id="cert-score" class="m-val">4,280</span></div>
+              <div class="metric-box"><span class="m-label">ACCURACY</span><span id="cert-accuracy" class="m-val">100%</span></div>
+              <div class="metric-box"><span class="m-label">TIME LEFT</span><span id="cert-time" class="m-val">02:14</span></div>
+              <div class="metric-box"><span class="m-label">MAX STREAK</span><span id="cert-streak" class="m-val">×6</span></div>
+            </div>
+            <div class="cert-notes-wrap">
+              <div class="cert-notes-head">AUTHENTICATED FORENSIC EVIDENCE LEDGER</div>
+              <ul id="cert-notes-list" class="cert-notes-grid"></ul>
+            </div>
+            <div class="cert-actions">
+              <button id="btn-next-case" class="cert-btn primary" type="button">NEXT CASE [N]</button>
+              <button id="btn-replay-case" class="cert-btn secondary" type="button">REPLAY CASE [R]</button>
+              <button id="btn-cert-cases" class="cert-btn subtle" type="button">ALL CASES [C]</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div id="pause-overlay" class="pause-scrim hidden" role="dialog" aria-modal="true" aria-label="Exhibition Paused">
+        <div class="pause-card">
+          <div class="pause-crest">❖ EXHIBITION CURTAIN DRAWN ❖</div>
+          <h2>Inspection Paused</h2>
+          <p>Use <kbd>M</kbd> for the 2.5× Loupe, <kbd>V</kbd> for Raking Light, <kbd>H</kbd> for Lantern Clue, or <kbd>Arrows</kbd> + <kbd>Enter</kbd> to inspect.</p>
+          <button id="btn-resume" class="cert-btn primary" type="button">RESUME INSPECTION [P]</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="evidence-bar" class="evidence-footer" aria-label="Live Forensic Evidence Bar">
+      <div id="clue-banner" class="clue-strip">
+        <span class="clue-tag">CONSERVATOR LOG</span>
+        <span id="clue-text">Inspect twin plates with your 2.5× Brass Loupe [M]. Click any forgery on either frame.</span>
+      </div>
+      <div id="evidence-chips" class="evidence-grid cols-5"></div>
+    </footer>
+
+    <aside id="case-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Curated Exhibition Cases">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-kicker">ROYAL ARCHIVE EXHIBITION</div>
+            <h2>12 Curated Museum Tableaux · 144 Forgeries</h2>
+          </div>
+          <button id="btn-close-drawer" class="cert-btn secondary" type="button">CLOSE [ESC]</button>
+        </div>
+        <div id="drawer-wings" class="drawer-wings"></div>
+      </div>
+    </aside>
+  </div>
+
+  <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
